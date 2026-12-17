@@ -44,12 +44,11 @@ const Hero = () => {
         </div>
       ))}
 
-      {/* Overlays: tint, vignette, grid, scanline */}
+      {/* Overlays: tint, vignette, grid */}
       <div className="absolute inset-0 bg-ink/55" />
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-ink/60" />
       <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/40 to-transparent" />
       <div className="bg-grid bg-grid-fade pointer-events-none absolute inset-0 opacity-60" />
-      <div className="scanline pointer-events-none absolute inset-x-0 top-0 h-32 animate-scan" />
       <div className="pointer-events-none absolute -left-40 top-1/3 h-[480px] w-[480px] rounded-full bg-accent/20 blur-[140px]" />
 
       {/* Content */}

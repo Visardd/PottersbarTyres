@@ -112,16 +112,6 @@
   .spotlight:hover::before {
     opacity: 1;
   }
-
-  .scanline {
-    background: linear-gradient(
-      to bottom,
-      transparent,
-      rgba(255, 45, 70, 0.08) 40%,
-      rgba(255, 45, 70, 0.35) 50%,
-      transparent 52%
-    );
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

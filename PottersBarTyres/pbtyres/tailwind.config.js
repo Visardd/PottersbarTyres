@@ -31,10 +31,6 @@ module.exports = {
           from: { transform: "scale(1)" },
           to: { transform: "scale(1.12)" },
         },
-        scan: {
-          from: { transform: "translateY(-10vh)" },
-          to: { transform: "translateY(110vh)" },
-        },
         progress: {
           from: { transform: "scaleX(0)" },
           to: { transform: "scaleX(1)" },
@@ -51,7 +47,6 @@ module.exports = {
       animation: {
         marquee: "marquee 45s linear infinite",
         kenburns: "kenburns 7s ease-out forwards",
-        scan: "scan 7s linear infinite",
         progress: "progress 6s linear forwards",
         blink: "blink 1.6s ease-in-out infinite",
         float: "float 6s ease-in-out infinite",
