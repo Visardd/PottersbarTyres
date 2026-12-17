@@ -43,7 +43,7 @@ const Stats = () => {
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 lg:grid-cols-4">
         {stats.map((s) => (
           <div key={s.label} className="group relative bg-ink-900 p-8 transition-colors hover:bg-ink-800 md:p-10">
-            <div className="font-display text-4xl font-semibold tracking-tight md:text-6xl">
+            <div className="whitespace-nowrap font-display text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl xl:text-6xl">
               {s.value}
               {s.unit && <span className="ml-1 text-2xl text-accent md:text-3xl">{s.unit}</span>}
             </div>

@@ -64,7 +64,7 @@ const Contact = () => {
                 <Clock className="mt-1 shrink-0 text-accent" size={20} />
                 <div className="flex-1">
                   <p className="hud-label">Opening hours</p>
-                  <ul className="mt-3 space-y-2 font-mono text-sm">
+                  <ul className="mt-3 space-y-2 font-mono text-[13px] sm:text-sm">
                     {hoursTable.map((row) => {
                       const isToday = row.days.includes(today);
                       return (
@@ -74,11 +74,11 @@ const Contact = () => {
                             isToday ? "bg-accent/10 text-white" : "text-white/60"
                           }`}
                         >
-                          <span>
+                          <span className="whitespace-nowrap">
                             {row.label}
                             {isToday && <span className="ml-2 text-[10px] uppercase tracking-widest text-accent">Today</span>}
                           </span>
-                          <span className={row.time === "Closed" ? "text-accent" : ""}>{row.time}</span>
+                          <span className={`whitespace-nowrap ${row.time === "Closed" ? "text-accent" : ""}`}>{row.time}</span>
                         </li>
                       );
                     })}

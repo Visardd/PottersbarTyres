@@ -52,6 +52,10 @@ export const navLinks = [
 
 export const heroSlides = [
   {
+    src: "/gallery/aston-dbs.jpg",
+    label: "Aston Martin DBS Superleggera",
+  },
+  {
     src: "https://res.cloudinary.com/dh4m8u7in/image/upload/v1764441661/Background1_azmj95.png",
     label: "Workshop · Bay 01",
   },
@@ -139,13 +143,6 @@ export const gallery = [
     tag: "In the bay",
   },
   {
-    src: "https://res.cloudinary.com/dh4m8u7in/image/upload/v1764452048/bently_h83stt.png",
-    w: 3,
-    h: 4,
-    title: "Rolls-Royce Ghost",
-    tag: "In the bay",
-  },
-  {
     src: "https://res.cloudinary.com/dh4m8u7in/image/upload/v1765668519/ROLLSSSS_rthxtb.jpg",
     w: 4,
     h: 3,
@@ -172,5 +169,12 @@ export const gallery = [
     h: 8,
     title: "The workshop, Summit Rd",
     tag: "Workshop",
+  },
+  {
+    src: "https://res.cloudinary.com/dh4m8u7in/image/upload/v1764452048/bently_h83stt.png",
+    w: 3,
+    h: 4,
+    title: "Rolls-Royce Ghost",
+    tag: "In the bay",
   },
 ];

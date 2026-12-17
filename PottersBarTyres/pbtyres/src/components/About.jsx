@@ -2,6 +2,9 @@ import React from "react";
 import { ArrowUpRight, Crosshair, Zap, BadgePoundSterling } from "lucide-react";
 import Reveal, { SectionLabel } from "./Reveal";
 import { business } from "../data/site";
+import { cld } from "../utils/cloudinary";
+
+const ABOUT_PHOTO = "https://res.cloudinary.com/dh4m8u7in/image/upload/v1764452048/bently_h83stt.png";
 
 const pillars = [
   { icon: Crosshair, title: "Precision", text: "HUNTER alignment and modern balancing kit." },
@@ -15,8 +18,8 @@ const About = () => (
       <Reveal className="relative">
         <div className="hud-corners relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/10">
           <img
-            src="/gallery/aston-dbs.jpg"
-            alt="Aston Martin DBS Superleggera in the Potters Bar Tyres workshop"
+            src={cld(ABOUT_PHOTO, "f_auto,q_auto,w_1100")}
+            alt="Rolls-Royce Ghost in the Potters Bar Tyres workshop"
             loading="lazy"
             className="h-full w-full object-cover transition-transform duration-[1500ms] ease-out hover:scale-105"
           />
@@ -24,7 +27,7 @@ const About = () => (
           <div className="glass absolute bottom-5 left-5 right-5 flex items-center justify-between rounded-xl px-5 py-4">
             <div>
               <p className="hud-label">Now in the bay</p>
-              <p className="mt-1 font-display text-lg">Aston Martin DBS</p>
+              <p className="mt-1 font-display text-lg">Rolls-Royce Ghost</p>
             </div>
             <span className="h-2 w-2 animate-blink rounded-full bg-accent" />
           </div>
