@@ -55,11 +55,11 @@ const Services = () => (
         <Reveal delay={3} className="h-full">
           <a
             href={business.phoneHref}
-            className="group relative flex h-full min-h-[220px] flex-col justify-between overflow-hidden rounded-2xl bg-accent p-7 shadow-glow transition hover:bg-accent-soft"
+            className="group relative flex h-full min-h-[220px] flex-col justify-between overflow-hidden rounded-2xl bg-accent p-7 text-snow shadow-glow transition hover:bg-accent-soft"
           >
-            <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full border-[18px] border-white/15" />
-            <div className="absolute -right-2 -top-2 h-24 w-24 rounded-full border-[10px] border-white/10" />
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-white/80">Not sure what you need?</span>
+            <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full border-[18px] border-snow/15" />
+            <div className="absolute -right-2 -top-2 h-24 w-24 rounded-full border-[10px] border-snow/10" />
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-snow/80">Not sure what you need?</span>
             <div>
               <p className="font-display text-2xl font-semibold leading-tight">Call us for a quote</p>
               <p className="mt-2 flex items-center gap-2 font-mono text-sm">

@@ -4,18 +4,25 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        // Theme colours come from CSS variables (see index.css) so the same
+        // classes work in dark and light mode. "white" is the foreground colour:
+        // white in dark mode, near-black in light mode.
+        white: "rgb(var(--fg) / <alpha-value>)",
         ink: {
-          DEFAULT: "#05060a",
-          900: "#0a0c11",
-          800: "#10131a",
-          700: "#191d27",
-          600: "#252a36",
+          DEFAULT: "rgb(var(--ink) / <alpha-value>)",
+          900: "rgb(var(--ink-900) / <alpha-value>)",
+          800: "rgb(var(--ink-800) / <alpha-value>)",
+          700: "rgb(var(--ink-700) / <alpha-value>)",
+          600: "rgb(var(--ink-600) / <alpha-value>)",
         },
         accent: {
-          DEFAULT: "#ff2d46",
+          DEFAULT: "rgb(var(--accent) / <alpha-value>)",
           soft: "#ff5c70",
           deep: "#c3001f",
         },
+        // Fixed colours that never change with the theme
+        snow: "#ffffff",
+        coal: "#05060a",
       },
       fontFamily: {
         sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],

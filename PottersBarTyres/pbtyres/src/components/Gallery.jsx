@@ -37,6 +37,7 @@ const Lightbox = ({ index, onClose, onNav }) => {
 
   return (
     <div
+      data-theme="dark"
       className="fixed inset-0 z-[100] flex flex-col bg-ink/95 backdrop-blur-xl [animation:fadeUp_0.35s_ease-out]"
       role="dialog"
       aria-modal="true"

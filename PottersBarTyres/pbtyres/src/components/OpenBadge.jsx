@@ -17,7 +17,7 @@ const OpenBadge = ({ className = "" }) => {
     <span
       className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] backdrop-blur ${
         open
-          ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-300"
+          ? "border-emerald-500/30 bg-emerald-500/10 text-ok"
           : "border-white/15 bg-white/5 text-white/60"
       } ${className}`}
     >
