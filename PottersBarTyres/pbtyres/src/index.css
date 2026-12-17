@@ -3,9 +3,52 @@
 @tailwind utilities;
 
 @layer base {
+  /* ---- Theme colours (space-separated RGB so Tailwind can add opacity) ---- */
+  :root,
+  [data-theme="dark"] {
+    --ink: 5 6 10;
+    --ink-900: 10 12 17;
+    --ink-800: 16 19 26;
+    --ink-700: 25 29 39;
+    --ink-600: 37 42 54;
+    --fg: 255 255 255;
+    --accent: 255 45 70;
+    --ok: 110 231 183;
+    --grid-alpha: 0.045;
+    --logo-filter: none;
+    --logo-blend: screen;
+    --map-filter: invert(92%) hue-rotate(180deg) saturate(0.6) contrast(0.9);
+    --glass: 255 255 255 / 0.04;
+    --glass-shadow: none;
+    color-scheme: dark;
+  }
+
+  [data-theme="light"] {
+    --ink: 245 246 248;
+    --ink-900: 255 255 255;
+    --ink-800: 236 238 242;
+    --ink-700: 222 225 231;
+    --ink-600: 200 204 212;
+    --fg: 12 14 20;
+    --accent: 225 20 48;
+    --ok: 4 120 87;
+    --grid-alpha: 0.06;
+    --logo-filter: invert(1) hue-rotate(180deg) saturate(3) brightness(0.95) contrast(1.3);
+    --logo-blend: multiply;
+    --map-filter: none;
+    --glass: 255 255 255 / 0.72;
+    --glass-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -16px rgb(0 0 0 / 0.18);
+    color-scheme: light;
+  }
+
+  /* A section can force a theme (e.g. the photo hero stays dark) */
+  [data-theme] {
+    color: rgb(var(--fg));
+  }
+
   html {
     scroll-behavior: smooth;
-    background: #05060a;
+    background: rgb(var(--ink));
   }
 
   body {
@@ -13,22 +56,29 @@
   }
 
   ::selection {
-    @apply bg-accent text-white;
+    @apply bg-accent text-snow;
   }
 
   ::-webkit-scrollbar {
     width: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #05060a;
+    background: rgb(var(--ink));
   }
   ::-webkit-scrollbar-thumb {
-    background: #252a36;
+    background: rgb(var(--ink-600));
     border-radius: 999px;
-    border: 2px solid #05060a;
+    border: 2px solid rgb(var(--ink));
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #ff2d46;
+    background: rgb(var(--accent));
+  }
+
+  /* Smooth fade when switching theme (class added briefly from JS) */
+  html.theme-switching *,
+  html.theme-switching *::before,
+  html.theme-switching *::after {
+    transition: background-color 0.45s ease, border-color 0.45s ease, color 0.45s ease, fill 0.45s ease !important;
   }
 }
 
@@ -36,8 +86,8 @@
   /* Faint blueprint grid used behind sections */
   .bg-grid {
     background-image:
-      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      linear-gradient(rgb(var(--fg) / var(--grid-alpha)) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--fg) / var(--grid-alpha)) 1px, transparent 1px);
     background-size: 64px 64px;
   }
 
@@ -48,7 +98,9 @@
 
   /* Frosted glass panel */
   .glass {
-    @apply bg-white/[0.04] backdrop-blur-xl border border-white/10;
+    @apply backdrop-blur-xl border border-white/10;
+    background-color: rgb(var(--glass));
+    box-shadow: var(--glass-shadow);
   }
 
   /* Small monospace "HUD" label */
@@ -64,6 +116,20 @@
     box-shadow: 0 0 0 1px rgba(255, 45, 70, 0.5), 0 10px 40px -10px rgba(255, 45, 70, 0.7);
   }
 
+  /* Logo is white-on-black: blend it on dark, invert it on light */
+  .logo-adaptive {
+    filter: var(--logo-filter);
+    mix-blend-mode: var(--logo-blend);
+  }
+
+  .map-frame {
+    filter: var(--map-filter);
+  }
+
+  .text-ok {
+    color: rgb(var(--ok));
+  }
+
   /* Corner brackets, like a camera viewfinder */
   .hud-corners {
     position: relative;
@@ -75,7 +141,7 @@
     width: 18px;
     height: 18px;
     pointer-events: none;
-    border-color: rgba(255, 45, 70, 0.9);
+    border-color: rgb(var(--accent) / 0.9);
     transition: all 0.4s ease;
   }
   .hud-corners::before {

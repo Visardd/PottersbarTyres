@@ -11,7 +11,7 @@ const Reviews = () => (
         <SectionLabel index="04" className="justify-center">
           Reviews
         </SectionLabel>
-        <div className="mt-8 flex justify-center gap-1 text-yellow-400">
+        <div className="mt-8 flex justify-center gap-1 text-amber-400">
           {[...Array(5)].map((_, i) => (
             <Star key={i} size={22} fill="currentColor" />
           ))}
@@ -34,7 +34,7 @@ const Reviews = () => (
               </div>
               <figcaption className="mt-8 flex items-center justify-between border-t border-white/10 pt-5">
                 <span className="font-display font-medium">{r.name}</span>
-                <span className="flex text-yellow-400">
+                <span className="flex text-amber-400">
                   {[...Array(5)].map((_, j) => (
                     <Star key={j} size={12} fill="currentColor" />
                   ))}

@@ -93,7 +93,7 @@ const Contact = () => {
                   href={business.whatsapp}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-center gap-2 rounded-2xl bg-[#25D366] py-4 font-mono text-xs uppercase tracking-[0.15em] text-ink transition hover:brightness-110"
+                  className="flex items-center justify-center gap-2 rounded-2xl bg-[#25D366] py-4 font-mono text-xs uppercase tracking-[0.15em] text-coal transition hover:brightness-110"
                 >
                   <MessageCircle size={16} /> WhatsApp
                 </a>
@@ -101,7 +101,7 @@ const Contact = () => {
                   href={business.instagram}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-fuchsia-600 via-accent to-orange-500 py-4 font-mono text-xs uppercase tracking-[0.15em] transition hover:brightness-110"
+                  className="flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-fuchsia-600 via-accent to-orange-500 py-4 font-mono text-xs uppercase tracking-[0.15em] text-snow transition hover:brightness-110"
                 >
                   <Instagram size={16} /> Instagram
                 </a>
@@ -117,8 +117,7 @@ const Contact = () => {
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
-                className="h-full w-full border-0"
-                style={{ filter: "invert(92%) hue-rotate(180deg) saturate(0.6) contrast(0.9)" }}
+                className="map-frame h-full w-full border-0"
               />
             </div>
           </Reveal>

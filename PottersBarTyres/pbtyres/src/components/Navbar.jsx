@@ -2,11 +2,13 @@ import React, { useEffect, useState } from "react";
 import { Menu, X, Instagram, MessageCircle, Phone } from "lucide-react";
 import { business, navLinks } from "../data/site";
 import { cld } from "../utils/cloudinary";
+import ThemeToggle, { useTheme } from "./ThemeToggle";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [theme, toggleTheme] = useTheme();
 
   useEffect(() => {
     const onScroll = () => {
@@ -35,15 +37,17 @@ const Navbar = () => {
       />
 
       <nav
+        // Over the photo hero the bar stays dark; once scrolled it follows the theme
+        data-theme={!scrolled && !open ? "dark" : undefined}
         className={`mx-auto mt-3 flex max-w-7xl items-center justify-between rounded-2xl px-4 transition-all duration-500 md:px-6 ${
-          scrolled ? "glass mx-3 py-2 shadow-2xl shadow-black/50 md:mx-auto" : "py-4"
+          scrolled ? "glass mx-3 py-2 shadow-2xl shadow-black/25 md:mx-auto" : "py-4"
         }`}
       >
         <a href="#top" className="relative z-50 flex items-center" aria-label="PB Tyres home">
           <img
             src={cld(business.logo, "f_auto,q_auto,w_320")}
             alt="PB Tyres logo"
-            className={`w-auto mix-blend-screen transition-all duration-500 ${scrolled ? "h-12" : "h-16 md:h-20"}`}
+            className={`logo-adaptive w-auto transition-all duration-500 ${scrolled ? "h-12" : "h-16 md:h-20"}`}
           />
         </a>
 
@@ -63,6 +67,7 @@ const Navbar = () => {
         </div>
 
         <div className="hidden items-center gap-2 lg:flex">
+          <ThemeToggle theme={theme} onToggle={toggleTheme} className="mr-1" />
           <a
             href={business.instagram}
             target="_blank"
@@ -83,23 +88,26 @@ const Navbar = () => {
           </a>
           <a
             href={business.phoneHref}
-            className="ml-2 flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-mono text-xs uppercase tracking-[0.15em] text-white shadow-glow transition hover:bg-accent-soft"
+            className="ml-2 flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-mono text-xs uppercase tracking-[0.15em] text-snow shadow-glow transition hover:bg-accent-soft"
           >
             <Phone size={14} />
             Call now
           </a>
         </div>
 
-        {/* Mobile toggle */}
-        <button
+        {/* Mobile: theme switch + menu button */}
+        <div className="relative z-50 flex items-center gap-2 lg:hidden">
+          <ThemeToggle theme={theme} onToggle={toggleTheme} />
+          <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="relative z-50 rounded-full border border-white/15 bg-white/5 p-2.5 text-white backdrop-blur lg:hidden"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
+            className="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/5 text-white backdrop-blur"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
       </nav>
 
       {/* Mobile overlay */}
@@ -130,7 +138,7 @@ const Navbar = () => {
         <div className="relative mt-12 flex flex-col gap-3">
           <a
             href={business.phoneHref}
-            className="flex items-center justify-center gap-3 rounded-xl bg-accent py-4 font-mono text-sm uppercase tracking-widest shadow-glow"
+            className="flex items-center justify-center gap-3 rounded-xl bg-accent py-4 font-mono text-sm uppercase tracking-widest text-snow shadow-glow"
           >
             <Phone size={16} /> {business.phone}
           </a>

@@ -21,7 +21,7 @@ const MobileBar = () => {
     >
       <a
         href={business.phoneHref}
-        className="flex items-center justify-center gap-2 rounded-xl bg-accent py-3.5 font-mono text-xs uppercase tracking-[0.15em] shadow-glow"
+        className="flex items-center justify-center gap-2 rounded-xl bg-accent py-3.5 font-mono text-xs uppercase tracking-[0.15em] text-snow shadow-glow"
       >
         <Phone size={16} /> Call
       </a>
@@ -29,7 +29,7 @@ const MobileBar = () => {
         href={business.whatsapp}
         target="_blank"
         rel="noreferrer"
-        className="flex items-center justify-center gap-2 rounded-xl bg-[#25D366] py-3.5 font-mono text-xs uppercase tracking-[0.15em] text-ink"
+        className="flex items-center justify-center gap-2 rounded-xl bg-[#25D366] py-3.5 font-mono text-xs uppercase tracking-[0.15em] text-coal"
       >
         <MessageCircle size={16} /> WhatsApp
       </a>

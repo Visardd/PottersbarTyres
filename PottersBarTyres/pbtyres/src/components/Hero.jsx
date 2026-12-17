@@ -25,7 +25,7 @@ const Hero = () => {
   }, [current, cycle, go]);
 
   return (
-    <section id="top" className="relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-ink">
+    <section id="top" data-theme="dark" className="relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-ink">
       {/* Slides */}
       {heroSlides.map((slide, i) => (
         <div
@@ -78,7 +78,7 @@ const Hero = () => {
         <div className="mt-10 flex flex-wrap items-center gap-4 opacity-0 [animation:fadeUp_0.9s_0.7s_forwards]">
           <a
             href={business.phoneHref}
-            className="group flex items-center gap-3 rounded-full bg-accent px-7 py-4 font-mono text-xs uppercase tracking-[0.2em] shadow-glow transition hover:bg-accent-soft"
+            className="group flex items-center gap-3 rounded-full bg-accent px-7 py-4 text-snow font-mono text-xs uppercase tracking-[0.2em] shadow-glow transition hover:bg-accent-soft"
           >
             <Phone size={16} />
             {business.phone}
@@ -107,7 +107,7 @@ const Hero = () => {
         <p className="hud-label mb-4">{"// Google rating"}</p>
         <div className="flex items-end gap-3">
           <span className="font-display text-6xl font-semibold leading-none">{business.rating}</span>
-          <div className="mb-1 flex text-yellow-400">
+          <div className="mb-1 flex text-amber-400">
             {[...Array(5)].map((_, i) => (
               <Star key={i} size={16} fill="currentColor" />
             ))}
